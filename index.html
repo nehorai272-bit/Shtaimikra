@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>שניים מקרא ואחד תרגום</title>
+<meta name="description" content="פרשת השבוע: שניים מקרא ואחד תרגום, חומש ותיקון קוראים">
+<meta property="og:title" content="שניים מקרא ואחד תרגום">
+<meta property="og:description" content="פרשת השבוע עם אונקלוס ורש״י">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Hebrew:wght@400;700&family=Noto+Rashi+Hebrew&family=Frank+Ruhl+Libre:wght@500&family=Rubik:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="bar">
+  <div class="title"><h1 id="name">טוען…</h1><button id="night" aria-label="מצב לילה">☾</button></div>
+  <div class="more">
+    <div class="row"><select id="parsha" aria-label="בחירת פרשה"></select><button id="minus">א−</button><button id="plus">א+</button></div>
+    <nav id="views"><button data-v="shnayim">שניים מקרא</button><button data-v="chumash">חומש</button><button data-v="tikun">תיקון קוראים</button></nav>
+    <nav id="aliyot" aria-label="עליות"></nav>
+    <div class="row"><label><input type="checkbox" id="full"> עלייה שלמה פעמיים ואז תרגום</label></div>
+  </div>
+  <progress id="prog" value="0" max="1" aria-label="התקדמות בפרשה"></progress>
+</header>
+<main id="text" aria-live="polite"></main>
+<footer>
+  <div id="player" hidden><button data-s="-10">10−</button><audio id="audio" controls preload="none"></audio><button data-s="10">10+</button></div>
+  <a href="https://www.bar-mitzva.org/kriot" target="_blank" rel="noopener">להאזנה לקריאה (לבחור נוסח ספרדי) באתר בר מצווה</a>
+  <p>הטקסטים מספריא, לוח הקריאה מ־Hebcal.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
