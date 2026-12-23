@@ -68,15 +68,37 @@ function progress() {
   $('#prog').value = done.length / 7;
 }
 
-async function audio() {
-  const src = `audio/${[cur.parshaNum].flat().join('-')}-${aliyah}.mp3`;
-  const id = run;
-  $('#player').hidden = true;
-  $('#audio').pause();
-  try {
-    const r = await fetch(src, { method: 'HEAD' });
-    if (r.ok && id === run) { $('#audio').src = src; $('#player').hidden = false; }
-  } catch {}
+// מספר פרשה: מזהה הסרטון ביוטיוב וזמן ההתחלה (בשניות) של כל עלייה
+const VIDEOS = { 12: { id: 'hCFq_-5f1p8', starts: [0, 211, 327, 428, 606, 694, 1099] } };
+let yt, ready = false, loaded = '';
+
+function audio() {
+  const rec = VIDEOS[[cur.parshaNum].flat().join('-')];
+  const q = encodeURIComponent(`קריאה בתורה ${$('#name').textContent} נוסח ספרדי ירושלמי`);
+  $('#listen').innerHTML = `<a target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${q}">${rec ? 'לקריאות נוספות ביוטיוב' : 'עוד אין נגן לפרשה הזו. לחיפוש הקריאה ביוטיוב'}</a>`;
+  $('#player').hidden = !rec;
+  if (!rec) { if (ready) yt.stopVideo(); loaded = ''; return; }
+  const at = { videoId: rec.id, startSeconds: rec.starts[aliyah - 1] };
+  if (ready) {
+    if (loaded === rec.id && yt.getPlayerState() === 1) yt.seekTo(at.startSeconds, true);
+    else yt.cueVideoById(at);
+    loaded = rec.id;
+  } else if (!yt) {
+    window.onYouTubeIframeAPIReady = () => {
+      yt = new YT.Player('yt', {
+        videoId: rec.id,
+        playerVars: { playsinline: 1, rel: 0 },
+        events: {
+          onReady: () => { ready = true; audio(); },
+          onError: () => { $('#player').hidden = true; $('#listen').innerHTML = `<a target="_blank" rel="noopener" href="https://youtu.be/${rec.id}">הנגן לא נטען כאן. לפתיחה ביוטיוב</a>`; }
+        }
+      });
+    };
+    yt = {};
+    const s = document.createElement('script');
+    s.src = 'https://www.youtube.com/iframe_api';
+    document.head.append(s);
+  }
 }
 
 async function show() {
@@ -130,7 +152,7 @@ const resize = d => {
 $('#plus').onclick = () => resize(2);
 $('#minus').onclick = () => resize(-2);
 $('#night').onclick = () => save('dark', document.body.classList.toggle('dark'));
-document.querySelectorAll('[data-s]').forEach(b => b.onclick = () => $('#audio').currentTime += +b.dataset.s);
+document.querySelectorAll('[data-s]').forEach(b => b.onclick = () => ready && yt.seekTo(yt.getCurrentTime() + +b.dataset.s, true));
 
 document.documentElement.style.overflowAnchor = 'none';
 addEventListener('scroll', () => {
