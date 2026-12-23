@@ -3,7 +3,9 @@ const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; 
 const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 
 let list = [], cur, aliyah = 1, run = 0;
-let view = load('view', 'shnayim'), size = load('size', 21);
+let view = load('view', 'shnayim'), size = Number(load('size', 21)) || 21;
+if (!['shnayim', 'chumash', 'tikun'].includes(view)) view = 'shnayim';
+const doneList = () => [load(key(), [])].flat().filter(Number.isInteger);
 const cache = {};
 
 async function json(url) {
@@ -12,7 +14,7 @@ async function json(url) {
   return r.json();
 }
 const chapter = ref => cache[ref] ||= json(`https://www.sefaria.org/api/texts/${ref}?context=0&commentary=0`)
-  .then(d => d.he).catch(e => { delete cache[ref]; throw e; });
+  .then(d => { if (!Array.isArray(d.he)) throw new Error('bad data'); return d.he; }).catch(e => { delete cache[ref]; throw e; });
 
 function clean(x) {
   if (Array.isArray(x)) return x.map(clean).join(' ');
@@ -53,7 +55,7 @@ function html(vs) {
       <div class="rs cols">${vs.filter(x => x.rs).map(x => num(x) + x.rs).join('<br>')}</div></div>`;
   if ($('#full').checked) {
     const all = vs.map(x => num(x) + x.mk).join(' ');
-    return `<div class="card"><p class="mk">${all}</p><hr><p class="mk">${all}</p><hr><p class="tg">${vs.map(x => x.tg).join(' ')}</p></div>`;
+    return `<div class="card"><p class="mk">${all}</p><hr><p class="mk">${all}</p><hr><p class="tg">${vs.map(x => x.tg).join(' ')}</p>${vs.filter(x => x.rs).map(x => `<div class="rs">${num(x)}${x.rs}</div>`).join('')}</div>`;
   }
   return vs.map(x => `<article class="card"><p class="mk">${num(x)}${x.mk}</p><p class="mk">${x.mk}</p><p class="tg">${x.tg}</p>${rashi(x)}</article>`).join('');
 }
@@ -61,7 +63,7 @@ function html(vs) {
 const key = () => 'done:' + cur.date.slice(0, 4) + ':' + cur.name.en;
 
 function progress() {
-  const done = load(key(), []);
+  const done = doneList();
   document.querySelectorAll('#aliyot button').forEach((b, i) => {
     b.className = (i + 1 === aliyah ? 'on ' : '') + (done.includes(i + 1) ? 'done' : '');
   });
@@ -80,10 +82,11 @@ function audio() {
   if (!rec) { if (ready) yt.stopVideo(); loaded = ''; return; }
   const at = { videoId: rec.id, startSeconds: rec.starts[aliyah - 1] };
   if (ready) {
-    if (loaded === rec.id && yt.getPlayerState() === 1) yt.seekTo(at.startSeconds, true);
+    if (loaded === rec.id + aliyah) return;
+    if (loaded.startsWith(rec.id) && yt.getPlayerState() === 1) yt.seekTo(at.startSeconds, true);
     else yt.cueVideoById(at);
-    loaded = rec.id;
-  } else if (!yt) {
+    loaded = rec.id + aliyah;
+  } else if (!yt && $('#home').hidden) {
     window.onYouTubeIframeAPIReady = () => {
       yt = new YT.Player('yt', {
         videoId: rec.id,
@@ -113,7 +116,7 @@ async function show() {
     if (id !== run) return;
     $('#text').innerHTML = html(vs) + '<button class="mark">סיימתי את העלייה</button>';
     $('.mark').onclick = () => {
-      save(key(), [...new Set([...load(key(), []), aliyah])]);
+      save(key(), [...new Set([...doneList(), aliyah])]);
       if (aliyah < 7) { aliyah++; show(); scrollTo(0, 0); } else progress();
     };
   } catch {
@@ -129,12 +132,13 @@ async function init() {
     const parts = await Promise.all([[0, 179], [180, 359], [360, 385]].map(([a, b]) =>
       json(`https://www.hebcal.com/leyning?cfg=json&i=on&start=${day(a)}&end=${day(b)}`)));
     list = parts.flatMap(p => p.items).filter(x => x.type === 'shabbat' && x.parshaNum && x.fullkriyah);
-    $('#parsha').innerHTML = list.map((x, i) => `<option value="${i}">${x.name.he} (${x.date.split('-').reverse().join('.')})</option>`).join('');
+    $('#parsha').innerHTML = list.map((x, i) => `<option value="${i}">${safe(x.name.he)} (${safe(x.date.split('-').reverse().join('.'))})</option>`).join('');
     cur = list[0];
     show();
   } catch {
     $('#name').textContent = 'אין חיבור';
-    $('#text').innerHTML = '<p class="card">לוח הפרשות לא נטען. רענן את הדף.</p>';
+    $('#text').innerHTML = '<p class="card">לוח הפרשות לא נטען. בדוק את החיבור לאינטרנט.</p><button class="mark">לנסות שוב</button>';
+    $('.mark').onclick = init;
   }
 }
 
