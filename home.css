@@ -1,0 +1,23 @@
+#gohome{width:44px;display:grid;place-items:center}
+body.athome{overflow:hidden}
+#home{position:fixed;inset:0;z-index:10;background:#120e0a;display:grid;place-items:center;transition:opacity .4s}
+#home[hidden]{display:none}
+#home.leave{opacity:0;pointer-events:none}
+/* הבמה ביחס 9:16 כמו הסרטון, כדי שהכפתורים ישבו בדיוק על הקלף */
+#stage{position:relative;width:min(100vw,56.25vh);width:min(100vw,56.25dvh);aspect-ratio:9/16;container-type:inline-size}
+#intro{width:100%;height:100%;object-fit:cover;display:block}
+#burst{position:absolute;left:50%;top:50%;width:90%;aspect-ratio:1;translate:-50% -50%;scale:0;opacity:0;pointer-events:none;background:radial-gradient(circle,#fff6d5 0,#ffcf6699 30%,transparent 68%)}
+#choices{position:absolute;left:50%;top:50%;translate:-50% -50%;width:64%;display:grid;gap:3cqw}
+#choices button{min-height:52px;font:500 7cqw 'Frank Ruhl Libre',serif;color:#3a2604;background:linear-gradient(#fff8e3,#f0d48c);border:2px solid #a87812;border-radius:40px;box-shadow:0 0 24px #ffd97acc,0 6px 14px #0007;opacity:0;scale:.1;visibility:hidden}
+#ask{position:absolute;bottom:3%;width:100%;text-align:center;font:500 8cqw 'Frank Ruhl Libre',serif;color:#ffe9b0;text-shadow:0 0 18px #000,0 0 8px #000;opacity:0}
+#home.open #burst{animation:burst 1.4s ease-out forwards}
+#home.open #choices button{visibility:visible;animation:out .9s cubic-bezier(.2,.9,.3,1.25) forwards}
+#home.open #choices button:nth-child(1){--from:110%;animation-delay:.15s}
+#home.open #choices button:nth-child(2){--from:0%;animation-delay:.4s}
+#home.open #choices button:nth-child(3){--from:-110%;animation-delay:.65s}
+#home.open #ask{animation:fade .8s 1.3s forwards}
+@keyframes out{from{opacity:0;scale:.1;translate:0 var(--from);filter:brightness(2.5) blur(4px)}to{opacity:1;scale:1;translate:0 0;filter:none}}
+@keyframes burst{30%{opacity:1}to{scale:1.5;opacity:0}}
+@keyframes fade{to{opacity:1}}
+#skip{position:absolute;top:calc(12px + env(safe-area-inset-top));left:12px;background:#0009;color:#fff;border-color:#fff6;border-radius:30px}
+@media(prefers-reduced-motion:reduce){#home.open #choices button{animation:none;opacity:1;scale:1}#home.open #ask{animation:none;opacity:1}#home.open #burst{animation:none}}

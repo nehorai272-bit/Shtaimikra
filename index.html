@@ -10,10 +10,24 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Hebrew:wght@400;700&family=Noto+Rashi+Hebrew&family=Frank+Ruhl+Libre:wght@500&family=Rubik:wght@400;600&display=swap" rel="stylesheet">
 <meta name="theme-color" content="#173a73">
 <link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="home.css">
 </head>
 <body>
+<div id="home" role="dialog" aria-labelledby="ask">
+  <div id="stage">
+    <video id="intro" src="intro.mp4" muted autoplay playsinline preload="auto" aria-hidden="true"></video>
+    <div id="burst"></div>
+    <nav id="choices" aria-label="מה ללמוד">
+      <button data-go="shnayim">שניים מקרא</button>
+      <button data-go="chumash">חומש</button>
+      <button data-go="tikun">תיקון קוראים</button>
+    </nav>
+    <h2 id="ask">מה תרצה ללמוד היום?</h2>
+  </div>
+  <button id="skip">דלג</button>
+</div>
 <header id="bar">
-  <div class="title"><h1 id="name">טוען…</h1><button id="night" aria-label="החלפה בין מצב בהיר לחשוך"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" class="moon"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></svg></button></div>
+  <div class="title"><button id="gohome" aria-label="לדף הבית"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8M5 10v10h14V10"/></svg></button><h1 id="name">טוען…</h1><button id="night" aria-label="החלפה בין מצב בהיר לחשוך"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" class="moon"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></svg></button></div>
   <div class="more">
     <div class="row"><select id="parsha" aria-label="בחירת פרשה"></select><button id="minus">א−</button><button id="plus">א+</button></div>
     <nav id="views"><button data-v="shnayim">שניים מקרא</button><button data-v="chumash">חומש</button><button data-v="tikun">תיקון קוראים</button></nav>
@@ -33,5 +47,6 @@
   <p>הטקסטים מספריא, לוח הקריאה מ־Hebcal.</p>
 </footer>
 <script src="app.js?v=3"></script>
+<script src="home.js"></script>
 </body>
 </html>
