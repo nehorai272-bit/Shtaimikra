@@ -1,3 +1,4 @@
+@font-face{font-family:'Stam';src:url('StamSefaradCLM.ttf') format('truetype');font-display:swap}
 :root{--bg:#e9eef6;--page:#fff;--ink:#141b2d;--tk:#173a73;--head:#173a73;--gold:#8a6010;--line:#cdd7e8;--fs:21px}
 .dark{color-scheme:dark;--bg:#0d1424;--page:#151f36;--ink:#e8edf7;--tk:#9dbbf5;--head:#101a30;--gold:#e2b451;--line:#2b3a5c}
 *{box-sizing:border-box;margin:0}
@@ -39,7 +40,7 @@ main{max-width:720px;margin:12px auto;padding:0 8px}
 .tg{font-size:calc(var(--fs)*.85)}
 article .tg{color:var(--tk);border-top:1px solid var(--line);margin-top:6px;padding-top:4px}
 .rs{font:calc(var(--fs)*.75)/1.8 'Noto Rashi Hebrew',serif;text-align:justify;border-top:1px solid var(--line);margin-top:8px;padding-top:6px}
-.num{color:var(--gold);font:600 .75rem Rubik,sans-serif;margin-inline-end:6px}
+.num{white-space:nowrap;color:var(--gold);font:600 .75rem Rubik,sans-serif;margin-inline-end:6px}
 .mark{display:block;width:100%;margin-top:8px;background:var(--head);border-color:var(--head);color:#fff}
 
 .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;border-bottom:1px solid var(--line);padding:6px 0}
@@ -47,10 +48,11 @@ article .tg{color:var(--tk);border-top:1px solid var(--line);margin-top:6px;padd
 .pair p{text-align:right;font-size:calc(var(--fs)*.85);line-height:2.1}
 .st{font-family:'Stam','Frank Ruhl Libre',serif;font-weight:500;border-inline-start:1px solid var(--line);padding-inline-start:10px}
 
-.side{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:10px}
-.side .tg{font-size:calc(var(--fs)*.65);line-height:1.8;text-align:right}
-.side .mk{font-size:calc(var(--fs)*1.15)}
-.cols{columns:2;column-gap:14px}
+.verse{border-bottom:2px solid var(--line);padding:8px 0}
+.verse:last-child{border:0}
+.side{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:10px}
+.side .mk{font-size:calc(var(--fs)*1.1);text-align:right}
+.side .tg{font-size:calc(var(--fs)*.82);line-height:2;text-align:right;border-inline-start:1px solid var(--line);padding-inline-start:8px}
 
 footer{text-align:center;padding:16px 16px calc(24px + env(safe-area-inset-bottom));font-size:.85rem}
 footer a{color:var(--tk)}

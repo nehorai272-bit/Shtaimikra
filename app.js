@@ -51,8 +51,7 @@ function html(vs) {
   if (view === 'tikun')
     return `<div class="card">${vs.map(x => `<div class="pair"><p class="mk">${num(x)}${x.mk}</p><p class="st">${bare(x.mk)}</p></div>`).join('')}</div>`;
   if (view === 'chumash')
-    return `<div class="card"><div class="side"><p class="mk">${vs.map(x => num(x) + x.mk).join(' ')}</p><p class="tg">${vs.map(x => x.tg).join(' ')}</p></div>
-      <div class="rs cols">${vs.filter(x => x.rs).map(x => num(x) + x.rs).join('<br>')}</div></div>`;
+    return `<div class="card">${vs.map(x => `<div class="verse"><div class="side"><p class="mk">${num(x)}${x.mk}</p><p class="tg">${x.tg}</p></div>${rashi(x)}</div>`).join('')}</div>`;
   if ($('#full').checked) {
     const all = vs.map(x => num(x) + x.mk).join(' ');
     return `<div class="card"><p class="mk">${all}</p><hr><p class="mk">${all}</p><hr><p class="tg">${vs.map(x => x.tg).join(' ')}</p>${vs.filter(x => x.rs).map(x => `<div class="rs">${num(x)}${x.rs}</div>`).join('')}</div>`;
